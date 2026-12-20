@@ -462,7 +462,7 @@ const copyFrom=(btn,ta)=>{const t=$(ta);t.select();
 const dl=(name,text,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
 
 /* резервная копия */
-const FK=["forme","formeFood"];
+const FK=["forme","formeFood","formeLog","formeAdj","formeMin","formeHist"];
 const fdata=()=>{const o={};FK.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)o[k]=v});return o};
 const bk=()=>btoa(unescape(encodeURIComponent(JSON.stringify({v:2,h:H,x:X,f:fdata()}))));
 function restore(txt){
