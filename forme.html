@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120d1f">
+<title>FORME: тренировки</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="cycle-bridge.js"></script>
+<style>
+:root{--bg:#120d1f;--card:#1b1430;--sec:#271d42;--a:#e2b0ff;--g:linear-gradient(135deg,#f6a8c0,#b58cf0);--t:#f6f3fb;--m:#a79bbb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 520px at 85% -8%,#5b2f9a66,transparent 60%),radial-gradient(700px 520px at -10% 35%,#c4508a30,transparent 60%),var(--bg);color:var(--t);font:14px/1.45 Manrope,system-ui,sans-serif;padding:24px 12px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,360px));gap:28px;justify-content:center}
+h1.logo{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:22px;font-size:18px;letter-spacing:.1em}
+.logo i{width:24px;height:24px;border-radius:50%;display:block}
+.logo i:first-child{background:radial-gradient(circle at 35% 30%,#fff,#e8def7);box-shadow:0 0 18px #fffa,0 0 40px #ffffff44}
+.logo i:nth-child(2){margin-left:-11px;margin-right:12px;background:var(--g);box-shadow:0 0 22px #c58bffaa,0 0 46px #f6a8c066}
+.phone{background:#0e0a18;border:1px solid #3a2d5a;border-radius:38px;padding:24px 18px 14px;min-height:700px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px #0008,0 0 50px #7a4dd022}
+h2{font-size:26px;line-height:1.15}
+h3{font-size:15px;margin-top:4px}
+small,.m{color:var(--m)}
+.c{background:linear-gradient(145deg,#2a1f4acc,#1b1430cc);border:1px solid #ffffff14;border-radius:20px;padding:14px}
+.hero{background:radial-gradient(circle at 85% 10%,#b58cf077,transparent 55%),radial-gradient(circle at 8% 105%,#f6a8c044,transparent 50%),var(--card);padding:20px}
+.hero h2{font-size:34px;font-weight:800;margin:40px 0 6px}
+.btn{display:block;background:var(--g);color:#1a1226;text-align:center;font-weight:800;border-radius:16px;padding:14px;margin-top:14px;box-shadow:0 8px 26px #b58cf066}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.c{flex:1}
+.chip{background:var(--sec);border-radius:99px;padding:8px 13px}
+.tag{background:#3a2a63;border-radius:99px;padding:6px 11px;font-size:12px}
+.on{background:var(--g);color:#1a1226;font-weight:800;box-shadow:0 0 16px #c28cf055}
+.num{display:block;font-size:24px;font-weight:800}
+.week{display:flex;justify-content:space-between}
+.week span{width:38px;height:52px;border-radius:14px;background:var(--sec);display:grid;place-items:center;font-size:12px}
+.week .on{background:var(--g)}
+nav{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid #ffffff14;padding-top:12px;font-size:11px;color:var(--m)}
+nav b{color:var(--a)}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10}
+.li:last-child{border:0}
+.bars{display:flex;align-items:flex-end;gap:10px;height:100px;margin-top:10px}
+.bars i{flex:1;background:var(--sec);border-radius:8px}
+.bars i.on{background:var(--g)}
+.msg{padding:12px 14px;border-radius:18px;max-width:88%;background:var(--card)}
+.me{align-self:flex-end;background:var(--g);color:#1a1226}
+.track{height:6px;background:var(--sec);border-radius:9px}
+.track i{display:block;height:100%;width:40%;background:var(--g);border-radius:9px}
+.fig{height:210px;width:100%}
+select,input{background:var(--sec);color:var(--t);border:0;border-radius:12px;padding:10px;font:inherit}select{width:100%}input{width:90px}
+#phc{border-color:#b58cf044;box-shadow:0 0 30px #8a5ce022}
+</style>
+</head>
+<body>
+<h1 class="logo"><i></i><i></i>Мой Цикл × FORME</h1>
+<main>
+
+<section class="phone">
+ <div><small>Добрый вечер, Виктория</small><h2>Ваш план на сегодня</h2></div>
+ <div class="c" id="phc"></div>
+ <div class="c hero"><h2>Full body at home</h2><div class="m">30 минут, без оборудования, средняя нагрузка, 5 упражнений</div><span class="btn">Начать тренировку</span></div>
+ <div class="c"><b>Сидите за компьютером?</b><div class="m">Разминка на 3 минуты прямо у стола</div><div class="row" style="margin-top:10px"><span class="chip on" id="desk">Размяться</span><span class="chip" id="remind">Напомнить через 45 мин</span></div></div>
+ <div class="week"><span class="on">Пн</span><span>Вт</span><span class="on">Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+ <div class="row"><div class="c"><span class="num">2 / 3</span><small>цель недели</small></div><div class="c"><span class="num">64 мин</span><small>активности</small></div></div>
+ <div class="c"><b>Совет тренера</b><div class="m">Мало времени? Сделайте 10 минут, это тоже тренировка.</div></div>
+ <nav><b>Сегодня</b><span>Адаптация</span><span>Тренер</span><span>Прогресс</span><span>Еда</span><span>Профиль</span></nav>
+</section>
+
+<section class="phone">
+ <h2>Подстроим под ваш день</h2>
+ <div class="m" id="phnote"></div>
+ <h3>Время, минут</h3><div class="row"><span class="chip">5</span><span class="chip">10</span><span class="chip">15</span><span class="chip">20</span><span class="chip on">30</span><span class="chip">45</span><span class="chip">60</span></div>
+ <h3>Место</h3><div class="row"><span class="chip on">Дома</span><span class="chip">Зал</span><span class="chip">Улица</span><span class="chip">Поездка</span></div>
+ <h3>Самочувствие</h3><div class="row"><span class="chip">Устала</span><span class="chip on">Нормально</span><span class="chip">Полна сил</span></div>
+ <h3>Интенсивность</h3><div class="row"><span class="chip">Низкая</span><span class="chip on">Средняя</span><span class="chip">Высокая</span></div>
+ <h3>Оборудование</h3><div class="row"><span class="chip on">Ничего</span><span class="chip">Гантели</span><span class="chip">Резинки</span><span class="chip">Турник</span><span class="chip">Полный набор</span></div>
+ <div class="c"><div class="li"><span>Разминка</span><small>5 мин</small></div><div class="li"><span>Основной блок</span><small>20 мин</small></div><div class="li"><span>Заминка</span><small>5 мин</small></div></div>
+ <span class="btn">Собрать тренировку</span>
+ <nav><span>Сегодня</span><b>Адаптация</b><span>Тренер</span><span>Прогресс</span><span>Еда</span><span>Профиль</span></nav>
+</section>
+
+<section class="phone">
+ <div class="track"><i></i></div>
+ <small>Упражнение 2 из 5</small><h2>Отжимания</h2>
+ <div class="c"><svg class="fig" viewBox="0 0 300 180" fill="none" stroke="#e2b0ff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Отжимание"><circle cx="232" cy="62" r="17"/><path d="M212 82L130 112L48 145M205 87L212 118L206 148"/><path d="M25 162H275" stroke="#4a3b6b" stroke-width="3"/></svg></div>
+ <div class="row"><div class="c"><span class="num">8-12</span><small>повторов</small></div><div class="c"><span class="num">3</span><small>подхода</small></div><div class="c"><span class="num">0:45</span><small>отдых</small></div></div>
+ <div class="c"><b>Техника</b><div class="m">Тело в одну линию, локти под углом около 45° к корпусу.</div><b>Частые ошибки</b><div class="m">Прогиб в пояснице, локти широко в стороны.</div></div>
+ <span class="btn">Выполнено</span><div class="c" style="text-align:center">Пауза</div>
+</section>
+
+<section class="phone">
+ <h2>AI Coach</h2>
+ <div class="c"><b>Разбор недели</b><div class="m">2 тренировки из 3. Оценка сложности: средняя.</div></div>
+ <div class="msg me">Сегодня у меня только 10 минут</div>
+ <div class="msg">Тогда сокращу программу: оставим основные упражнения и уменьшим число подходов. Пропускать день не обязательно.</div>
+ <div class="row"><span class="chip">Пропустила неделю</span><span class="chip">Как делать планку?</span></div>
+ <div class="c m" style="margin-top:auto">Спросите тренера...</div>
+ <nav><span>Сегодня</span><span>Адаптация</span><b>Тренер</b><span>Прогресс</span><span>Еда</span><span>Профиль</span></nav>
+</section>
+
+<section class="phone">
+ <h2>Прогресс</h2>
+ <div class="row"><div class="c"><span class="num">18</span><small>тренировок</small></div><div class="c"><span class="num">7,5 ч</span><small>всего</small></div><div class="c"><span class="num">3</span><small>недели подряд</small></div></div>
+ <div class="c"><b>Минуты по неделям</b><div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:65%"></i><i class="on" style="height:95%"></i></div></div>
+ <div class="c"><div class="li"><span>Вес</span><b>50 кг</b></div><div class="li"><span>Отжимания</span><b>12 (+4)</b></div></div>
+ <div class="c"><b>История</b><div class="li"><span>Full body</span><small>Ср, 30 мин</small></div><div class="li"><span>Экспресс</span><small>Пн, 15 мин</small></div></div>
+ <nav><span>Сегодня</span><span>Адаптация</span><span>Тренер</span><b>Прогресс</b><span>Еда</span><span>Профиль</span></nav>
+</section>
+
+<section class="phone">
+ <h2>Профиль</h2>
+ <div class="c"><div class="li"><span>Виктория</span><small>28 лет</small></div><div class="li"><span>Рост и вес</span><small>168 см, 50 кг</small></div><div class="li"><span>Цель</span><small>Поддержание формы</small></div><div class="li"><span>Уровень</span><small>Начальный</small></div><div class="li"><span>В неделю</span><small>3 тренировки</small></div><div class="li"><span>Место</span><small>Дома, без инвентаря</small></div></div>
+ <div class="c hero"><h3>FORME PRO</h3><div class="m">AI-тренер, адаптация без лимитов, личные программы, подробная аналитика и история.</div><span class="btn">Попробовать PRO</span><div class="m" style="text-align:center;margin-top:8px">Цена появится позже</div></div>
+ <div class="c"><b>Бесплатно</b><div class="m">Базовые тренировки, часть программ, простая статистика.</div></div>
+ <nav><span>Сегодня</span><span>Адаптация</span><span>Тренер</span><span>Прогресс</span><span>Еда</span><b>Профиль</b></nav>
+</section>
+<section class="phone">
+ <h2>Питание сегодня</h2>
+ <div class="c hero"><span class="num" id="kc"></span><div class="m">цель для поддержания веса, ориентировочно</div><div class="track" style="margin-top:10px"><i id="kbar"></i></div></div>
+ <div class="row"><div class="c"><span class="num" id="p"></span><small>белки из 80 г</small></div><div class="c"><span class="num" id="f"></span><small>жиры из 60 г</small></div><div class="c"><span class="num" id="u"></span><small>углеводы из 210 г</small></div></div>
+ <div class="c"><div class="row"><select id="food" aria-label="Продукт"></select><input id="g" type="number" value="100" min="1" aria-label="Граммы"><span class="chip on" id="add">Добавить</span></div></div>
+ <label class="btn" id="photo" style="margin:0">Калории по фото (PRO)<input type="file" accept="image/*" id="shot" hidden></label>
+ <div class="c" id="res" hidden><img id="pic" alt="Ваше блюдо" style="width:100%;border-radius:12px"><b>Демо: пример результата</b><div class="m">Куриная грудка 120 г и рис 150 г, около 393 ккал</div><span class="btn" id="take">Добавить в дневник</span></div>
+ <div class="c"><b>Дневник</b><div id="log"></div></div>
+ <div class="c"><div class="li"><span>Вода: <b id="water"></b></span><span class="chip" id="drink">+ стакан</span></div></div>
+ <nav><span>Сегодня</span><span>Адаптация</span><span>Тренер</span><span>Прогресс</span><b>Еда</b><span>Профиль</span></nav>
+</section>
+<section class="phone">
+ <span class="chip" id="back" style="align-self:flex-start">Назад</span>
+ <div class="c hero"><h2>FORME PRO</h2><div class="m">Тренер и дневник питания без ограничений</div></div>
+ <div class="c"><div class="li"><div><b>Калории по фото</b><div class="m">Сфотографируйте тарелку, приложение предложит продукты и граммы</div></div></div><div class="li"><div><b>AI-тренер без лимитов</b><div class="m">Вопросы о технике, нагрузке и пропусках</div></div></div><div class="li"><div><b>Безлимитная адаптация</b><div class="m">Новый план под время, место и самочувствие</div></div></div><div class="li"><div><b>Личные программы</b><div class="m">На несколько недель под вашу цель</div></div></div><div class="li"><div><b>Меню и список покупок</b><div class="m">Рацион на неделю под ваши продукты</div></div></div><div class="li"><div><b>Подробная аналитика</b><div class="m">Нагрузка, силовые, питание и вся история</div></div></div><div class="li"><div><b>Видео техники</b><div class="m">Разбор каждого упражнения</div></div></div><div class="li"><div><b>Умные напоминания</b><div class="m">Тренировки, вода и разминка у компьютера</div></div></div></div>
+ <div class="row" id="plans"><span class="chip on">Месяц</span><span class="chip">Год</span><small>цена появится позже</small></div>
+ <span class="btn" id="buy">Перейти на PRO</span>
+</section>
+</main>
+<style>main{display:block;max-width:390px;margin:auto}.phone{display:none}.phone.show{display:flex}.btn,.chip,nav>*{cursor:pointer}</style>
+<script>
+const $=(q,e=document)=>e.querySelector(q),A=(q,e=document)=>[...e.querySelectorAll(q)];
+const S=A('.phone'),go=i=>{S.forEach((x,n)=>x.classList.toggle('show',n==i));scrollTo(0,0)};
+A('nav').forEach(n=>[...n.children].forEach((b,i)=>b.onclick=()=>go([0,1,3,4,6,5][i])));
+
+/* ---------- фаза цикла (данные из «Мой Цикл» через cycle-bridge.js) ---------- */
+const NEUT={has:false,phase:'none',late:false,delay:0,rec:{name:'Нейтральный режим',short:'Без данных',desc:'Цикл не подключён: тренировки подбираются без учёта фазы. Отметьте месячные на вкладке «Цикл».',workouts:['Силовые','Кардио','Йога'],intensity:2,intensityLabel:'средняя',energy:3}};
+const ph=()=>{try{return window.CycleBridge?CycleBridge.get():NEUT}catch(e){return NEUT}};
+const KIND={mens:['Мягкая йога','мягкая йога и растяжка'],foll:['Full body','силовые и кардио'],ovul:['HIIT и сила','интенсивная нагрузка'],lut:['Пилатес и сила','пилатес и умеренная сила'],none:['Full body','без учёта цикла']};
+
+const rows=A('.row',S[1]),manual={feel:0,int:0};
+rows.forEach((r,ri)=>A('.chip',r).forEach(c=>c.onclick=()=>{A('.chip',r).forEach(x=>x.classList.remove('on'));c.classList.add('on');if(ri==2)manual.feel=1;if(ri==3)manual.int=1;plan()}));
+const pick=i=>$('.on',rows[i]).textContent;
+const setChip=(r,t)=>A('.chip',r).forEach(c=>c.classList.toggle('on',c.textContent==t));
+function applyDefaults(){
+ const g=ph(),r=g.rec,e=g.late?2:r.energy;
+ if(!manual.feel)setChip(rows[2],e<=2?'Устала':e>=4?'Полна сил':'Нормально');
+ if(!manual.int)setChip(rows[3],r.intensity<=1?'Низкая':r.intensity>=4?'Высокая':'Средняя');
+ $('#phnote').textContent=g.has?`Подобрано под фазу: ${r.short}${g.late?' (конец цикла)':''}. Самочувствие и интенсивность можно изменить вручную.`:'Режим без учёта цикла.';
+}
+function renderPhase(){
+ const g=ph(),r=g.rec;
+ $('#phc').innerHTML=g.has
+  ?`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b>${r.name}</b><small>день ${g.day} из ${g.len}${g.delay?', задержка '+g.delay+' дн.':''}</small></div><div class="m" style="margin:6px 0 10px">${r.desc}</div><div class="m" style="margin-bottom:6px">Подойдёт сегодня:</div><div class="row">${r.workouts.map(w=>`<span class="tag">${w}</span>`).join('')}</div><div class="m" style="margin-top:8px">Интенсивность: ${r.intensityLabel}</div>`
+  :`<b>${r.name}</b><div class="m" style="margin-top:6px">${r.desc}</div>`;
+}
+
+/* ---------- упражнения ---------- */
+const base={none:['Приседания','Отжимания','Ягодичный мост','Bird Dog','Планка'],
+'Гантели':['Гоблет-присед','Жим гантелей','Румынская тяга','Тяга гантели в наклоне','Планка'],
+'Резинки':['Присед с резинкой','Жим с резинкой','Ягодичный мост с резинкой','Тяга резинки','Планка'],
+'Турник':['Приседания','Негативные подтягивания','Вис на турнике','Подъём коленей в висе','Планка'],
+'Полный набор':['Жим ногами','Тяга верхнего блока','Жим гантелей','Румынская тяга','Планка']};
+const SOFT=['Кошка-корова','Поза ребёнка','Низкий выпад','Скручивание лёжа','Дыхание 4-7-8'];
+const HIIT=['Берпи','Прыжки с приседом','Скалолаз','Выпады с прыжком','Планка'];
+const PIL=['Сотня','Ягодичный мост','Bird Dog','Боковая планка','Ходьба на месте'];
+function routine(p,eq){
+ if(p=='mens')return SOFT;
+ const b=base[eq]||base.none,none=eq=='Ничего';
+ if(p=='ovul')return none?HIIT:b;
+ if(p=='lut')return none?PIL:b;
+ return b;
+}
+const DET={'Приседания':['8-12','Стопы на ширине плеч, колени по направлению носков.','Колени заваливаются внутрь.'],
+'Отжимания':['8-12','Тело в одну линию, локти около 45° к корпусу.','Прогиб в пояснице.'],
+'Планка':['20-30 с','Локти под плечами, пресс напряжён.','Таз провисает или задран.'],
+'Кошка-корова':['8-10 циклов','Плавно переходите между прогибом и округлением спины, дышите.','Резкие движения и задержка дыхания.'],
+'Поза ребёнка':['30-45 с','Сядьте на пятки, вытяните руки вперёд, расслабьте плечи.','Давление на колени: подложите подушку.'],
+'Низкий выпад':['30 с на сторону','Колено сзади на мягкой опоре, таз мягко вперёд.','Прогиб в пояснице.'],
+'Скручивание лёжа':['30 с на сторону','Лопатки на полу, колени уходят вбок на выдохе.','Рывки и отрыв плеч от пола.'],
+'Дыхание 4-7-8':['4-5 циклов','Вдох 4 с, задержка 7 с, выдох 8 с, сидя удобно.','Задержка до головокружения.'],
+'Берпи':['8-12','Мягко приземляйтесь, корпус напряжён.','Провисание поясницы в планке.'],
+'Прыжки с приседом':['10-15','Мягкое приземление, колени по линии стоп.','Жёсткое приземление на прямые ноги.'],
+'Скалолаз':['20-30 с','Плечи над кистями, таз на одной линии с корпусом.','Поднятый таз.'],
+'Выпады с прыжком':['8-10 на ногу','Колено над стопой, корпус прямой. Если сложно, делайте обычные выпады.','Колено заваливается внутрь.'],
+'Сотня':['5-8 циклов','Лопатки приподняты, пресс втянут, руки быстро пульсируют.','Напряжение в шее.'],
+'Боковая планка':['20-30 с на сторону','Локоть под плечом, тело в одну линию.','Провисание таза.'],
+'Ходьба на месте':['1-2 мин','Ровный темп, плечи расслаблены.','Сутулость.']};
+let ex,sets,mins,i,set,left=0,paused=false;
+function plan(){
+ mins=+pick(0);const f=pick(2),it=pick(3),eq=pick(4),place=pick(1),p=ph().phase;
+ ex=routine(p,eq).slice(0,mins<10?2:mins<20?3:5);
+ const b=f=='Устала'?2:f=='Полна сил'&&mins>=30?4:mins<15?2:3;
+ sets=Math.max(2,Math.min(5,b+(it=='Низкая'?-1:it=='Высокая'?1:0)));
+ const w=Math.max(1,Math.round(mins/6));
+ $('.c',S[1]).innerHTML=[['Разминка',w+' мин'],...ex.map(e=>[e,sets+' подх.']),['Заминка',w+' мин']].map(x=>`<div class="li"><span>${x[0]}</span><small>${x[1]}</small></div>`).join('');
+ const h=$('.hero',S[0]);$('h2',h).textContent=(p=='foll'||p=='none')?(place=='Дома'?'Full body at home':'Full body'):KIND[p][0];
+ $('.m',h).textContent=`${mins} минут, ${place.toLowerCase()}, ${KIND[p][1]}, упражнений: ${ex.length}, подходов: ${sets}`;
+}
+window.refreshPhase=()=>{applyDefaults();renderPhase();if(!S[2].classList.contains('show'))plan()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPhase()});
+window.addEventListener('storage',e=>{if(/^cycle/.test(e.key||''))refreshPhase()});
+
+const W=S[2],nums=A('.num',W),btns=[$('.btn',W),W.lastElementChild];
+function draw(){
+ const d=DET[ex[i]]||['8-12','Двигайтесь плавно, дышите ровно.','Рывки и задержка дыхания.'];
+ $('h2',W).textContent=ex[i];$(':scope>small',W).textContent=`Упражнение ${i+1} из ${ex.length}, подход ${set} из ${sets}`;
+ $('.track i',W).style.width=(i*sets+set-1)/(ex.length*sets)*100+'%';
+ nums[0].textContent=d[0];nums[1].textContent=sets;
+ $('svg',W).parentNode.style.display=ex[i]=='Отжимания'?'':'none';
+ const m=A('.m',W.children[5]);m[0].textContent=d[1];m[1].textContent=d[2];
+}
+function start(){plan();i=0;set=1;left=0;paused=false;btns[1].textContent='Пауза';draw();tick();go(2)}
+function tick(){nums[2].textContent='0:'+String(left||45).padStart(2,'0')}
+setInterval(()=>{if(left&&!paused){left--;tick()}},1000);
+btns[0].onclick=()=>{
+ if(set<sets)set++;else{i++;set=1}
+ if(i>=ex.length){let n=18;try{n=+localStorage.forme||18;localStorage.forme=++n}catch(e){n++}
+  $('.num',S[4]).textContent=n;go(3);say('Тренировка завершена. Как по ощущениям: легко, нормально или тяжело?');chips(['Легко','Нормально','Тяжело']);return}
+ left=45;draw();tick()};
+btns[1].onclick=()=>{paused=!paused;btns[1].textContent=paused?'Продолжить':'Пауза'};
+$('.btn',S[0]).onclick=start;$('.btn',S[1]).onclick=start;
+const box=$('.row',S[3]);
+function say(t,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;S[3].insertBefore(d,box)}
+const ans={'Пропустила неделю':'Ничего страшного. Начните с облегчённой тренировки на 15 минут.','Как делать планку?':'Локти под плечами, тело в одну линию, дышите ровно. Начните с 20 секунд.','Легко':'В следующий раз добавим по паре повторений.','Нормально':'Отлично, нагрузку оставим.','Тяжело':'В следующий раз уберём один подход.'};
+function chips(l){box.innerHTML='';l.forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;c.onclick=()=>{say(t,1);say(ans[t])};box.append(c)})}
+chips(['Пропустила неделю','Как делать планку?']);applyDefaults();renderPhase();plan();go(0);
+const D=[['Наклоны головы','Плавно наклоняйте голову к каждому плечу, плечи опущены.','Круговые вращения и рывки.'],['Круги плечами','Медленно ведите плечи назад и вниз.','Подъём плеч к ушам без расслабления.'],['Раскрытие груди','Сцепите руки за спиной и сведите лопатки.','Прогиб в пояснице.'],['Скручивание сидя','Спина прямая, поворачивайтесь на выдохе.','Рывок руками.'],['Подъёмы на носки','Встаньте и поднимайтесь на носки без спешки.','Падение на пятки.'],['Кисти и глаза','Потяните кисти, смотрите вдаль.','Боль при растяжке: ослабьте усилие.']];
+let desk=false;const lab=$('small',nums[2].parentNode),cnt=nums[1].nextElementSibling,done=btns[0].onclick;
+function step(){draw();nums[0].textContent='30 с';nums[1].textContent=1;const m=A('.m',W.children[5]);m[0].textContent=D[i][1];m[1].textContent=D[i][2];$(':scope>small',W).textContent=`Разминка у стола, ${i+1} из ${D.length}`;left=30;tick()}
+$('#desk').onclick=()=>{desk=true;ex=D.map(x=>x[0]);sets=1;set=1;i=0;paused=false;btns[1].textContent='Пауза';lab.textContent='таймер';step();go(2)};
+btns[0].onclick=()=>{if(!desk)return done();if(++i<D.length)return step();desk=false;left=0;go(0);$('#desk').textContent='Готово, повторить'};
+[S[0],S[1]].forEach(x=>$('.btn',x).onclick=()=>{desk=false;lab.textContent='отдых';start()});
+$('#remind').onclick=e=>{const b=e.target;if(b.dataset.on)return;b.dataset.on=1;b.textContent='Напомним, не закрывайте страницу';setTimeout(()=>{delete b.dataset.on;b.textContent='Пора размяться! Напомнить ещё';b.classList.add('on')},45*60000)};
+const F=[['Овсянка на воде',88,3,1.7,15],['Куриная грудка',165,31,3.6,0],['Рис отварной',130,2.7,.3,28],['Яйцо',155,13,11,1.1],['Творог 5%',121,17,5,1.8],['Банан',89,1.1,.3,23],['Хлеб цельнозерновой',247,13,3.4,41],['Грецкие орехи',654,15,65,14]];
+const day=new Date().toDateString();let E={day,list:[],w:0};
+try{const x=JSON.parse(localStorage.formeFood);if(x.day==day)E=x}catch(e){}
+F.forEach((x,n)=>$('#food').add(new Option(x[0],n)));
+function eat(){
+ const t=k=>Math.round(E.list.reduce((a,[n,g])=>a+F[n][k]*g/100,0));
+ $('#kc').textContent=t(1)+' / 1700 ккал';$('#kbar').style.width=Math.min(100,t(1)/17)+'%';
+ $('#p').textContent=t(2);$('#f').textContent=t(3);$('#u').textContent=t(4);$('#water').textContent=E.w+' ст.';
+ $('#log').innerHTML=E.list.map(([n,g],k)=>`<div class="li"><span>${F[n][0]}, ${+g} г</span><span class="chip" data-k="${k}">Убрать</span></div>`).join('')||'<div class="m">Добавьте первый приём пищи</div>';
+ try{localStorage.formeFood=JSON.stringify(E)}catch(e){}
+}
+$('#add').onclick=()=>{const g=+$('#g').value;if(g>0){E.list.push([+$('#food').value,g]);eat()}};
+$('#log').onclick=e=>{if(e.target.dataset.k){E.list.splice(+e.target.dataset.k,1);eat()}};
+$('#drink').onclick=()=>{E.w++;eat()};eat();
+let pro=false;const P=S.length-1;
+$('.btn',S[5]).textContent='Что входит в PRO';
+$('.btn',S[5]).onclick=()=>go(P);$('#back').onclick=()=>go(5);
+A('#plans .chip').forEach(c=>c.onclick=()=>{A('#plans .chip').forEach(x=>x.classList.toggle('on',x==c))});
+$('#buy').onclick=()=>{pro=true;$('#buy').textContent='PRO включён (демо)';$('#photo').firstChild.textContent='Калории по фото';go(6)};
+$('#photo').onclick=e=>{if(!pro){e.preventDefault();go(P)}};
+$('#shot').onchange=e=>{const f=e.target.files[0];if(f){$('#pic').src=URL.createObjectURL(f);$('#res').hidden=false}};
+$('#take').onclick=()=>{E.list.push([1,120],[2,150]);eat();$('#res').hidden=true;$('#shot').value=''};
+</script>
+</body>
+</html>

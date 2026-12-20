@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef3fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Поддержка">
+<link rel="manifest" href="manifest-partner.json">
+<link rel="apple-touch-icon" href="icon-partner-180.png">
+<title>Как поддержать</title>
+<style>
+:root{--text:#2f3a4a;--muted:#7a8696;--line:#e3e9f0;--mens:#f4a3b5;--pred:#fbd9e1;--foll:#bfe6c4;--ovul:#f6cf6e;--lut:#cdbdee;--late:#a98fd6;--accent:#4f7fb8}
+*{box-sizing:border-box}
+body{margin:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);font-family:Georgia,"Times New Roman",serif;background:linear-gradient(160deg,#f1f6fb,#eef0f8 60%,#f6f1f8);color:var(--text);min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:20px 14px 40px}
+h1{font-weight:400;font-size:1.5rem;text-align:center;margin:8px 0 18px}
+h2.t{margin:0 0 10px;font-size:1.15rem}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 24px rgba(80,110,160,.12);margin-bottom:16px}
+.muted{color:var(--muted);font-size:.92rem;margin:3px 0}
+.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.85rem;margin:2px 4px 2px 0}
+.pbox{border-radius:14px;padding:12px 14px;margin-top:12px}
+.pbox h4{margin:0 0 4px;font-size:.88rem}
+.pl{margin:6px 0 0;padding-left:20px;line-height:1.5;font-size:.95rem}
+.yes{background:#e8f6ea}.no{background:#fdeaee}.idea{background:#eef3fa}
+.say{font-size:1.15rem;font-style:italic;text-align:center;margin:16px 0 2px}
+.ev{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.ev:last-child{border:0}
+.row{margin:10px 0}
+.rl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:3px}
+.bar{position:relative;display:flex;height:22px;border-radius:8px;overflow:hidden;background:#f1f4f8}
+.bar i{display:block;height:100%}
+.today{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--text);border-radius:2px}
+.row.p .bar{opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:.78rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend b{width:14px;height:14px;border-radius:4px;display:inline-block}
+textarea{width:100%;height:100px;font:12px monospace;border:1px solid var(--line);border-radius:12px;padding:8px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:var(--accent);color:#fff;width:100%;margin-top:10px}
+button.ghost{background:#eef3fa;color:var(--text)}
+.msg{color:#a03a52;font-size:.85rem;margin-top:8px;display:none}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Как поддержать сегодня</h1>
+  <div class="card hide" id="imp">
+    <h2 class="t">Данные от неё</h2>
+    <p class="muted">Попросите её нажать «Поделиться с партнёром» в своей версии и отправить вам код. Вставьте его сюда.</p>
+    <textarea id="code" placeholder="Вставьте код"></textarea>
+    <div class="msg" id="msg"></div>
+    <button id="load">Загрузить</button>
+  </div>
+  <div id="main" class="hide">
+    <div class="card" id="today"></div>
+    <div class="card"><h2 class="t">Ближайшее</h2><div id="evs"></div></div>
+    <div class="card"><h2 class="t">График циклов</h2><div id="chart"></div>
+      <div class="legend">
+        <span><b style="background:var(--mens)"></b>месячные</span><span><b style="background:var(--foll)"></b>подъём энергии</span>
+        <span><b style="background:var(--ovul)"></b>овуляция</span><span><b style="background:var(--lut)"></b>спокойный темп</span>
+        <span><b style="background:var(--late)"></b>возможен ПМС</span>
+      </div>
+    </div>
+    <button class="ghost" id="upd">Обновить данные</button>
+  </div>
+</div>
+<script>
+let LUT=+localStorage.getItem("cycleHimLut")||14;const DAY=864e5,KEY="cycleHimV1",$=id=>document.getElementById(id);
+const NAMES={mens:"Месячные",foll:"Подъём энергии",ovul:"Овуляция",lut:"Спокойный темп",late:"Возможен ПМС"};
+const COLS={mens:"mens",foll:"foll",ovul:"ovul",lut:"lut",late:"late"};
+const PART={
+ mens:{h:"Бережный режим",m:"Возможны усталость, слабость и боль. Самочувствие у всех разное, поэтому лучше просто спросить.",
+  y:["Взять быт на себя: ужин, посуда, магазин","Тёплый плед, грелка, чай","Спросить: «Что тебе сейчас нужно?»"],
+  n:["Шутить про «эти дни»","Звать на активные планы без согласования","Давить, если хочется побыть одной"],
+  i:"Заказать любимую еду и включить спокойный фильм.",q:"«Я всё сделаю сам, ты отдыхай.»"},
+ foll:{h:"Подъём энергии",m:"Обычно больше бодрости, лёгкости и желания пробовать новое.",
+  y:["Предложить свидание или поездку","Позвать на совместную прогулку или тренировку","Обсудить планы и идеи на ближайшее время"],
+  n:["Сидеть весь вечер дома без плана, если ей хочется движения","Отмахиваться от её идей"],
+  i:"Вылазка за город или новое место в городе.",q:"«Давай на выходных сделаем что-нибудь новое?»"},
+ ovul:{h:"Пик общительности",m:"Часто много энергии, хорошее настроение, хочется внимания и общения.",
+  y:["Провести время вместе, сказать комплимент","Спокойно поговорить о важном, если есть что обсудить","Устроить вечер вдвоём"],
+  n:["Уйти полностью в свои дела","Забывать про контрацепцию, если ребёнка пока не планируете: вероятность зачатия высокая"],
+  i:"Ужин вдвоём и внимание без телефона.",q:"«Ты сегодня потрясающе выглядишь.»"},
+ lut:{h:"Спокойный темп",m:"Энергия постепенно снижается, хочется уюта, порядка и меньше суеты.",
+  y:["Устроить уютный домашний вечер","Помочь с делами, не дожидаясь просьбы","Заранее запастись её любимыми вкусностями"],
+  n:["Затевать сложные споры и важные решения","Критиковать быт и мелочи"],
+  i:"Домашний вечер: фильм, чай и массаж плеч.",q:"«Давай сегодня без суеты, я рядом.»"},
+ late:{h:"Возможен ПМС",m:"Могут быть раздражительность, слёзы, отёки, тяга к сладкому и усталость. Это гормоны, а не личное отношение к вам.",
+  y:["Чай, шоколад, тёплое одеяло","Мягкий тон и терпение","Предложить помощь, а не ждать просьбы","Обнять, если ей этого хочется"],
+  n:["Спорить и выяснять отношения","Говорить «ты накручиваешь»","Обсуждать внешность и еду"],
+  i:"Любимый десерт и вечер без обязанностей.",q:"«Вижу, что тяжело. Чем помочь?»"}
+};
+let H=[];try{H=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const dn=s=>{const[a,b,c]=s.split("-").map(Number);return Date.UTC(a,b-1,c)/DAY};
+const n0=new Date(),TODAY=Date.UTC(n0.getFullYear(),n0.getMonth(),n0.getDate())/DAY;
+const fmt=(n,o)=>new Date(n*DAY).toLocaleDateString("ru-RU",Object.assign({timeZone:"UTC"},o||{day:"numeric",month:"long"}));
+function stats(){
+  const D=H.map(x=>dn(x.s)),cyc=[];for(let i=0;i<D.length-1;i++)cyc.push(D[i+1]-D[i]);
+  const rc=cyc.slice(-6),pl=H.slice(-6).map(x=>+x.l||5),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  return{D,avg:rc.length?Math.round(mean(rc)):28,plen:Math.round(mean(pl.length?pl:[5]))};
+}
+let ST;
+const ovOf=(len,ml)=>Math.max(len-LUT,ml+1);
+function info(n){
+  const D=ST.D;if(!D.length||n<D[0])return null;
+  let i=D.length-1;while(D[i]>n)i--;
+  let st=D[i],ml=+H[i].l||5,len;
+  if(i<D.length-1)len=D[i+1]-st;else{len=ST.avg;const k=Math.floor((n-st)/len);if(k>0){st+=k*len;ml=ST.plen}}
+  const cd=n-st+1,ov=ovOf(len,ml);
+  return{cd,len,ov,ml,st,ph:cd<=ml?"mens":cd<ov?"foll":cd===ov?"ovul":(cd>len-5?"late":"lut")};
+}
+const list=a=>"<ul class='pl'>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+function renderToday(){
+  const i=info(TODAY);
+  if(!i){$("today").innerHTML='<p class="muted">Нет данных о цикле.</p>';return}
+  const t=PART[i.ph],toP=i.st+i.len-TODAY;
+  $("today").innerHTML=`<span class="pill" style="background:var(--${COLS[i.ph]})">${NAMES[i.ph]}</span><span class="pill" style="background:#eef3fa">день ${i.cd} из ${i.len}</span>
+  <h3 style="margin:10px 0 2px">${t.h}</h3><p class="muted">${t.m}</p>
+  <div class="pbox yes"><h4>Что сделать</h4>${list(t.y)}</div>
+  <div class="pbox no"><h4>Лучше не</h4>${list(t.n)}</div>
+  <div class="pbox idea"><h4>Идея на вечер</h4>${t.i}</div>
+  <p class="say">${t.q}</p>`;
+}
+function evs(){
+  const out=[],i=info(TODAY);if(!i)return;
+  [[i.st,i.len,i.ml],[i.st+i.len,ST.avg,ST.plen]].forEach(([st,len,ml])=>{
+    out.push({d:st+ovOf(len,ml)-1,t:"Овуляция"});
+    out.push({d:st+len-5,t:"Возможное начало ПМС"});
+    out.push({d:st+len,t:"Месячные"});
+  });
+  const f=out.filter(e=>e.d>=TODAY).sort((a,b)=>a.d-b.d).slice(0,4);
+  $("evs").innerHTML=f.map(e=>{const k=e.d-TODAY;return`<div class="ev"><span>${e.t}</span><span>${fmt(e.d)} · ${k===0?"сегодня":k===1?"завтра":"через "+k+" дн."}</span></div>`}).join("");
+}
+function chart(){
+  const D=ST.D,last=D.length-1,rows=[];
+  for(let i=Math.max(0,last-5);i<=last;i++){
+    const len=i<last?D[i+1]-D[i]:ST.avg;rows.push({st:D[i],len,ml:+H[i].l||5,p:false});
+  }
+  rows.push({st:D[last]+ST.avg,len:ST.avg,ml:ST.plen,p:true});
+  const mx=Math.max(...rows.map(r=>r.len));
+  $("chart").innerHTML=rows.map(r=>{
+    const ov=ovOf(r.len,r.ml),f=ov-1-r.ml,after=r.len-ov,late=Math.min(5,after),lut=after-late;
+    const seg=[["mens",r.ml],["foll",f],["ovul",1],["lut",lut],["late",late]].filter(x=>x[1]>0)
+      .map(x=>`<i style="width:${x[1]/mx*100}%;background:var(--${COLS[x[0]]})"></i>`).join("");
+    const tm=(!r.p&&TODAY>=r.st&&TODAY<r.st+r.len)?`<span class="today" style="left:${(TODAY-r.st+.5)/mx*100}%"></span>`:"";
+    return`<div class="row ${r.p?"p":""}"><div class="rl"><span>${fmt(r.st,{day:"numeric",month:"short"})}${r.p?" (прогноз)":""}</span><span>${r.len} дн.</span></div><div class="bar">${seg}${tm}</div></div>`;
+  }).join("");
+}
+function show(){
+  if(!H.length){$("imp").classList.remove("hide");$("main").classList.add("hide");return}
+  ST=stats();$("imp").classList.add("hide");$("main").classList.remove("hide");renderToday();evs();chart();
+}
+function importCode(c){
+  try{
+    const o=JSON.parse(atob(c.trim()));
+    if(!o||!Array.isArray(o.h)||!o.h.length||!o.h.every(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.s)))throw 0;
+    H=o.h.map(x=>({s:x.s,l:Math.min(10,Math.max(2,+x.l||5))})).sort((a,b)=>dn(a.s)-dn(b.s));
+    localStorage.setItem(KEY,JSON.stringify(H));LUT=Math.min(16,Math.max(10,+o.lut||14));localStorage.setItem("cycleHimLut",LUT);return true;
+  }catch(e){return false}
+}
+$("load").onclick=()=>{
+  if(importCode($("code").value)){$("msg").style.display="none";$("code").value="";show()}
+  else{$("msg").textContent="Код не подошёл. Скопируйте его целиком из её приложения.";$("msg").style.display="block"}
+};
+$("upd").onclick=()=>{$("imp").classList.remove("hide");$("imp").scrollIntoView({behavior:"smooth"})};
+const h=location.hash.match(/#d=(.+)/);if(h){importCode(decodeURIComponent(h[1]));history.replaceState(null,"",location.pathname)}
+show();
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
